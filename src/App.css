@@ -1,0 +1,244 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  color: white;
+}
+
+.app {
+  text-align: center;
+  padding: 20px;
+  min-height: 100vh;
+  transition: background 1s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fav {
+  border: none;
+  background-color: #0078ff;
+  border-radius: 10px;
+  padding: 10px;
+  font-size: 12px;
+  color: white;
+  margin: 10px;
+}
+
+/* 🔵 Background Animations */
+.default {
+  background: linear-gradient(270deg, #4facfe, #00f2fe);
+  background-size: 400% 400%;
+  animation: gradientFlow 15s ease infinite;
+}
+
+.haze {
+  background: linear-gradient(270deg, rgb(113, 112, 112), rgb(85, 85, 85));
+  background-size: 400% 400%;
+  animation: gradientFlow 20s ease infinite;
+}
+
+.sunny {
+  background: linear-gradient(270deg, #fbc531, #e1b12c, #ffd32a);
+  background-size: 400% 400%;
+  animation: sunnyGlow 10s ease infinite;
+}
+
+.rainy {
+  background: linear-gradient(270deg, #4b79a1, #283e51, #2c3e50);
+  background-size: 400% 400%;
+  animation: gradientFlow 12s ease infinite;
+}
+
+.cloudy {
+  background: linear-gradient(270deg, #bdc3c7, #2c3e50, #95a5a6);
+  background-size: 400% 400%;
+  animation: cloudDrift 18s ease infinite;
+}
+
+.snowy {
+  background: linear-gradient(270deg, #e0eafc, #cfdef3, #f6f9fc);
+  background-size: 400% 400%;
+  animation: snowyGlow 15s ease infinite;
+}
+
+/* 🌈 Animations */
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes sunnyGlow {
+  0% { background-position: 0% 50%; filter: brightness(1); }
+  50% { background-position: 100% 50%; filter: brightness(1.1); }
+  100% { background-position: 0% 50%; filter: brightness(1); }
+}
+
+@keyframes cloudDrift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 50% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes snowyGlow {
+  0% { background-position: 0% 50%; filter: brightness(1); }
+  50% { background-position: 100% 50%; filter: brightness(1.2); }
+  100% { background-position: 0% 50%; filter: brightness(1); }
+}
+
+/* 🔍 Search Box */
+.search-box {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.search-box input {
+  padding: 10px;
+  width: 250px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+.search-box button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #0078ff;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* 🌦 Weather Cards */
+.weather-container {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 20px;
+  padding: 20px;
+  margin-top: 20px;
+  width: 100%;
+  max-width: 900px;
+}
+
+.current-weather h1.temp {
+  font-size: 80px;
+  margin: 5px 0;
+}
+
+.current-weather .condition {
+  font-size: 22px;
+  margin: 5px 0;
+}
+
+.current-weather .feels {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.section {
+  margin-top: 20px;
+  text-align: left;
+}
+
+/* 📌 Hourly Forecast */
+.hourly-list {
+  display: flex;
+  overflow-x: auto;
+  gap: 12px;
+  margin-top: 10px;
+  padding-bottom: 10px;
+
+  scrollbar-width: thin;
+  scrollbar-color: #484949 #e0e0e0;
+}
+
+.hourly-list::-webkit-scrollbar {
+  height: 8px;
+}
+
+.hourly-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.hourly-list::-webkit-scrollbar-thumb {
+  background: #484949;
+  border-radius: 10px;
+}
+
+.hourly-list::-webkit-scrollbar-thumb:hover {
+  background: #005fcc;
+}
+
+.hour-card {
+  flex: 0 0 auto;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 10px;
+  border-radius: 12px;
+  min-width: 80px;
+  text-align: center;
+}
+
+/* 📌 Daily Forecast */
+.forecast-card {
+  background: rgba(255, 255, 255, 0.15);
+  padding: 10px;
+  border-radius: 12px;
+  margin: 8px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 🌡 Unit Toggle */
+.toggle-unit {
+  border: none;
+  padding: 10px;
+  font-size: 12px;
+  border-radius: 10px;
+  background-color: #0078ff;
+  color: white;
+}
+
+footer {
+  color: white;
+  font-size: 16px;
+  margin-top: 20px;
+}
+
+/* 📱 RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+  .current-weather h1.temp {
+    font-size: 50px;
+  }
+  .current-weather .condition {
+    font-size: 18px;
+  }
+  .weather-container {
+    padding: 15px;
+  }
+  .forecast-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 5px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
+  .weather-container {
+    max-width: 700px;
+  }
+  .forecast-card {
+    justify-content: space-around;
+  }
+}
+
+@media (min-width: 901px) {
+  .forecast-card {
+    justify-content: center;
+    gap: 50px;
+  }
+}
